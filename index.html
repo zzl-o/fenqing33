@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电阻器供应商</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>电阻器供应商</h1>
+            <p class="subtitle">共 18 条记录，7 个字段</p>
+        </header>
+        <div class="toolbar">
+            <input type="text" id="searchInput" placeholder="🔍 输入关键词搜索..." onkeyup="filterTable()">
+            <select id="columnSelect" onchange="filterTable()">
+                <option value="all">所有列</option>
+                <option value="0">名称</option><option value="1">产品</option><option value="2">联系方式</option><option value="3">地址</option><option value="4">图片</option><option value="5">位置</option><option value="6">二维码</option>
+            </select>
+            <span class="record-info" id="recordInfo">显示 0 / 0 条</span>
+        </div>
+        <div class="table-wrapper">
+            <table id="dataTable">
+                <thead><tr><th>名称</th><th>产品</th><th>联系方式</th><th>地址</th><th>图片</th><th>位置</th><th>二维码</th></tr></thead>
+                <tbody><tr><td>毫欧</td><td>精密合金电阻，分流器电阻，可定制各类异型分流器电阻</td><td>电话 Tel:+860755-81488408/18926013721<br>传真Fax:0755-22630181 <br>QQ:235556524<br>Skype:ho08@moolee.com.cn</td><td>深圳市龙华区观湖街道鹭湖社区观盛二路5号<br>捷顺科技中心B座</td><td>=_xlfn.DISPIMG("ID_71A57DC143F54355A89C1C9445C0A866",1)</td><td>G-24</td><td>=_xlfn.DISPIMG("ID_37D04487F79146E5A45C06522A202642",1)</td></tr>
+<tr><td>株洲宏达电子（电阻器选型）</td><td>薄膜电路，金属片式电阻器、片式薄膜电阻器、片式厚膜电阻器、特殊片式膜电阻器、大功率电阻器</td><td>经营部:TEL:0731-28412872/FAX:0731-28415160<br>技术部:TEL:0731-28414188/FAX:0731-28415160<br>质量部:TEL:0731-28481618<br>网址:www.hongdacap.com.cn <br>邮编:412011</td><td>湖南株洲市新华东路1297号</td><td>=_xlfn.DISPIMG("ID_5EE18785F8E14C2682682C12760A520A",1)</td><td>G-25</td><td>=_xlfn.DISPIMG("ID_17295E13E4C24999BF8D7F512F3E5C3F",1)</td></tr>
+<tr><td>中国振华集团云科</td><td>式膜固定电阻器，敏感元器件及片式发光二极管，微波元器件</td><td>网址：http://www.yuncko.com<br>E-mail：yk@yuncko.cn(经理部)<br>        ykscb@yuncko.cn(市场部)<br>地址：贵州省贵阳市新添大道北段252号<br>邮编/550018</td><td>贵州省贵阳市新添大道北段252号</td><td>=_xlfn.DISPIMG("ID_8EC3C50D363D4659ADF13E055A27954C",1)</td><td>G-26</td><td>=_xlfn.DISPIMG("ID_98DDFE236DC04B609EA4709CED43BF06",1)</td></tr>
+<tr><td>广东风华邦科电子</td><td>电容器、电感器、电阻器</td><td>电话:0758-8522805,8522806<br>传真:0758-8522808<br>邮箱:sales@fh-bk.com<br>网址:http://www.fh-bk.com<br>邮编:526109</td><td>广东省肇庆市高要区金渡镇肇江公路东18号邦科工业园</td><td>=_xlfn.DISPIMG("ID_38DACC0A4EEE424589BF4B99294A6147",1)</td><td>N-10</td><td>=_xlfn.DISPIMG("ID_5FE1A373116F4CEDB96AEB301DCA2C93",1)</td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+            </table>
+        </div>
+        <div class="pagination" id="pagination"></div>
+    </div>
+    <script>
+        let currentPage = 1;
+        const rowsPerPage = 20;
+        const table = document.getElementById('dataTable');
+        const tbody = table.getElementsByTagName('tbody')[0];
+        const allRows = Array.from(tbody.getElementsByTagName('tr'));
+        function filterTable() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const columnIdx = document.getElementById('columnSelect').value;
+            let visibleCount = 0;
+            allRows.forEach(row => {
+                let text = '';
+                if (columnIdx === 'all') {
+                    text = row.textContent.toLowerCase();
+                } else {
+                    const cell = row.getElementsByTagName('td')[parseInt(columnIdx)];
+                    text = cell ? cell.textContent.toLowerCase() : '';
+                }
+                const isVisible = text.includes(searchTerm);
+                row.style.display = isVisible ? '' : 'none';
+                if (isVisible) visibleCount++;
+            });
+            currentPage = 1;
+            updatePagination(visibleCount);
+            showPage(1);
+        }
+        function showPage(page) {
+            const visibleRows = allRows.filter(r => r.style.display !== 'none');
+            const start = (page - 1) * rowsPerPage;
+            const end = start + rowsPerPage;
+            visibleRows.forEach((row, i) => {
+                row.classList.toggle('page-visible', i >= start && i < end);
+            });
+            document.getElementById('recordInfo').textContent = `显示 ${Math.min(start + 1, visibleRows.length)}-${Math.min(end, visibleRows.length)} / ${visibleRows.length} 条`;
+        }
+        function updatePagination(totalRows) {
+            const totalPages = Math.ceil(totalRows / rowsPerPage);
+            let html = '';
+            for (let i = 1; i <= totalPages; i++) {
+                html += `<button class="${i === currentPage ? 'active' : ''}" onclick="goToPage(${i})">${i}</button>`;
+            }
+            document.getElementById('pagination').innerHTML = html;
+            document.getElementById('recordInfo').textContent = `显示 1-${Math.min(rowsPerPage, totalRows)} / ${totalRows} 条`;
+        }
+        function goToPage(page) {
+            currentPage = page;
+            showPage(page);
+            const buttons = document.getElementById('pagination').getElementsByTagName('button');
+            Array.from(buttons).forEach((btn, i) => { btn.classList.toggle('active', i + 1 === page); });
+        }
+        filterTable();
+    </script>
+</body>
+</html>
